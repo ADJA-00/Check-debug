@@ -1,0 +1,3 @@
+Corrige tous les bugs HTML et CSS dans ce code. 
+Ensuite transforme cette carte de prix en composant réutilisable avec une fonction JavaScript appelée createCard(title, price, features). 
+Le composant doit être moderne, centré et réutilisable plusieurs fois.

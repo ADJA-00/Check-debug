@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartes de prix</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 1200px;
+    }
+
+    .pricing {
+      width: 300px;
+      min-width: 280px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      text-align: left;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pricing:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      color: #1a1a2e;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0d9488;
+      margin: 0 0 1rem 0;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .features li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      background: #0d9488;
+      color: white;
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #0f766e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cards-container" id="cards-container"></div>
+
+  <script>
+    /**
+     * Crée une carte de prix réutilisable et l'ajoute au conteneur.
+     * @param {string} title - Titre du plan
+     * @param {string} price - Prix affiché (ex: "$9.99 /month")
+     * @param {string[]} features - Liste des fonctionnalités
+     * @returns {HTMLElement} L'élément de la carte créée
+     */
+    function createCard(title, price, features) {
+      const card = document.createElement('div');
+      card.className = 'pricing';
+
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'title';
+      titleEl.textContent = title;
+
+      const priceEl = document.createElement('p');
+      priceEl.className = 'price';
+      priceEl.textContent = price;
+
+      const list = document.createElement('ul');
+      list.className = 'features';
+      if (Array.isArray(features)) {
+        features.forEach(function (text) {
+          const li = document.createElement('li');
+          li.textContent = text;
+          list.appendChild(li);
+        });
+      }
+
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.textContent = 'Commencer';
+
+      card.appendChild(titleEl);
+      card.appendChild(priceEl);
+      card.appendChild(list);
+      card.appendChild(btn);
+
+      const container = document.getElementById('cards-container');
+      if (container) {
+        container.appendChild(card);
+      }
+
+      return card;
+    }
+
+    // Exemple : création de plusieurs cartes
+    createCard('Basic Plan', '$9.99 /mois', [
+      '1 GB Stockage',
+      'Support basique',
+      'Toutes les fonctionnalités de base'
+    ]);
+
+    createCard('Pro Plan', '$19.99 /mois', [
+      '10 GB Stockage',
+      'Support prioritaire',
+      'Fonctionnalités avancées',
+      'Rapports personnalisés'
+    ]);
+
+    createCard('Enterprise', '$49.99 /mois', [
+      'Stockage illimité',
+      'Support 24/7',
+      'API dédiée',
+      'Formation incluse',
+      'SLA garanti'
+    ]);
+  </script>
+
+</body>
+</html>
